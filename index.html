@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moise Masters - Master Programming Online</title>
+  <style>
+    .card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);   
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card h3,
+.card p {
+  position: relative;
+  z-index: 3;
+}
+  </style>
+  <link rel="stylesheet" href="style.css">
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Code<span>Masters</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Courses</a></li>
+        <li><a href="projects.html">Tech Stack</a></li>
+        <li><a href="contact.html">Enroll</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Unlock Your <br><span>Coding Potential</span></h1>
+      <p>Join the world's leading online programming organization. Master Python, Java, Web Development, and more with
+        our interactive curiculum.</p>
+      <div class="cta-buttons">
+        <a href="gallery.html" class="btn">View Courses</a>
+        <a href="contact.html" class="btn btn-outline">Start Free Trial</a>
+      </div>
+    </section>
+    <section>
+      <h2>Why Choose CodeMasters?</h2>
+      <div class="grid">
+        <div class="card">
+          <video autoplay muted loop playsinline>
+            <source src="next.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <h3>Interactive Learning</h3>
+          <p>Forget boring lectures. Our platform offers hands-on coding environments where you learn by doing. </p>
+
+        </div>
+        <div class="card">
+          <video autoplay muted loop playsinline>
+            <source src="next.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <h3>Expert Mentorship</h3>
+          <p>Get code reviews and career advice from industry veterans who have worked at top tech companies. </p>
+        </div>
+        <div class="card">
+          <video autoplay muted loop playsinline>
+            <source src="next.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <h3>Career Ready</h3>
+          <p>Our curriculum is designed to build the portfolio you need to get hired as a Junior Developer. </p>
+
+        </div>
+      </div>
+    </section>
+    <section style="text-align: center; margin-top: 4rem;">
+      <h2>Trusted by Students Worldwide</h2>
+      <p>Over 50,000 graduates have launched their careers with CodeMasters.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <div class="logo">Code<span>Masters</span></div>
+      <p style="color: aqua; font-size:20px;">&copy; 2025 Code Masters Organization. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

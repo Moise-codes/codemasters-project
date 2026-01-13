@@ -1,0 +1,156 @@
+
+import React, { useRef, useEffect, useState } from "react";
+
+const WIDTH = 800;
+const HEIGHT = 500;
+
+function App() {
+const canvasRef = useRef(null);
+
+const [score, setScore] = useState({ player: 0, opponent: 0 });
+
+// Game objects
+const player = useRef({ x: 400, y: 450, radius: 15, speed: 6 });
+const ball = useRef({ x: 400, y: 250, radius: 10, vx: 0, vy: 0 });
+const goalkeeper = useRef({ x: 370, y: 30, width: 60, height: 10, speed: 3, direction: 1 });
+
+const keys = useRef({});
+
+useEffect(() => {
+const handleKeyDown = (e) => (keys.current[e.key] = true);
+const handleKeyUp = (e) => (keys.current[e.key] = false);
+
+window.addEventListener("keydown", handleKeyDown);
+window.addEventListener("keyup", handleKeyUp);
+
+return () => {
+window.removeEventListener("keydown", handleKeyDown);
+window.removeEventListener("keyup", handleKeyUp);
+};
+<!-- }, []); -->
+
+useEffect(() => {
+let animationFrameId;
+
+const gameLoop = () => {
+const ctx = canvasRef.current.getContext("2d");
+drawField(ctx);
+movePlayer();
+kickBall();
+moveBall();
+moveGoalkeeper();
+checkGoal();
+
+drawCircle(ctx, ball.current, "white");
+drawCircle(ctx, player.current, "blue");
+drawRect(ctx, goalkeeper.current, "red");
+
+animationFrameId = requestAnimationFrame(gameLoop);
+};
+
+gameLoop();
+return () => cancelAnimationFrame(animationFrameId);
+}, []);
+
+const drawField = (ctx) => {
+// Green field
+ctx.fillStyle = "#228B22";
+ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+// Midline
+ctx.strokeStyle = "white";
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.moveTo(0, HEIGHT / 2);
+ctx.lineTo(WIDTH, HEIGHT / 2);
+ctx.stroke();
+
+// Goals
+ctx.fillStyle = "yellow";
+ctx.fillRect(WIDTH / 2 - 30, 0, 60, 10); // Top goal
+ctx.fillRect(WIDTH / 2 - 30, HEIGHT - 10, 60, 10); // Bottom goal
+};
+
+const drawCircle = (ctx, obj, color) => {
+ctx.fillStyle = color;
+ctx.beginPath();
+ctx.arc(obj.x, obj.y, obj.radius, 0, Math.PI * 2);
+ctx.fill();
+};
+
+const drawRect = (ctx, obj, color) => {
+ctx.fillStyle = color;
+ctx.fillRect(obj.x, obj.y, obj.width, obj.height);
+};
+
+const movePlayer = () => {
+if (keys.current["w"] && player.current.y - player.current.radius > 0) player.current.y -= player.current.speed;
+if (keys.current["s"] && player.current.y + player.current.radius < HEIGHT) player.current.y +=player.current.speed; if
+  (keys.current["a"] && player.current.x - player.current.radius> 0) player.current.x -= player.current.speed;
+  if (keys.current["d"] && player.current.x + player.current.radius < WIDTH) player.current.x +=player.current.speed; };
+    const kickBall=()=> {
+    const dx = ball.current.x - player.current.x;
+    const dy = ball.current.y - player.current.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < player.current.radius + ball.current.radius) { ball.current.vx=dx / 5; ball.current.vy=dy / 5; } }; const
+      moveBall=()=> {
+      ball.current.x += ball.current.vx;
+      ball.current.y += ball.current.vy;
+
+      // friction
+      ball.current.vx *= 0.98;
+      ball.current.vy *= 0.98;
+
+      // boundaries
+      if (ball.current.x - ball.current.radius < 0 || ball.current.x + ball.current.radius> WIDTH) ball.current.vx *=
+        -1;
+        if (ball.current.y - ball.current.radius < 0 || ball.current.y + ball.current.radius> HEIGHT) ball.current.vy *=
+          -1;
+          };
+
+          const moveGoalkeeper = () => {
+          goalkeeper.current.x += goalkeeper.current.speed * goalkeeper.current.direction;
+          if (goalkeeper.current.x < 0 || goalkeeper.current.x + goalkeeper.current.width> WIDTH)
+            goalkeeper.current.direction *= -1;
+            };
+
+            const checkGoal = () => {
+            // Top goal
+            if (ball.current.y - ball.current.radius <= 10) { if (ball.current.x> goalkeeper.current.x && ball.current.x
+              < goalkeeper.current.x + goalkeeper.current.width) { ball.current.vx=0; ball.current.vy=2; // bounce back
+                } else if (ball.current.x> WIDTH / 2 - 30 && ball.current.x < WIDTH / 2 + 30) { setScore((s)=> ({ ...s,
+                  player: s.player + 1 }));
+                  resetBall();
+                  }
+                  }
+
+                  // Bottom goal (opponent)
+                  if (ball.current.y + ball.current.radius >= HEIGHT - 10) {
+                  if (ball.current.x > WIDTH / 2 - 30 && ball.current.x < WIDTH / 2 + 30) { setScore((s)=> ({ ...s,
+                    opponent: s.opponent + 1 }));
+                    resetBall();
+                    }
+                    }
+                    };
+
+                    const resetBall = () => {
+                    ball.current.x = 400;
+                    ball.current.y = 250;
+                    ball.current.vx = 0;
+                    ball.current.vy = 0;
+                    };
+
+                    return (
+                    <div style={{ textAlign: "center" }}>
+                      <h1 style={{ color: "white" }}>React Football Game</h1>
+                      <p style={{ color: "white" , fontSize: "20px" }}>
+                        Player: {score.player} | Opponent: {score.opponent}
+                      </p>
+                      <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} style={{ background: "#228B22" ,
+                        border: "2px solid white" }}></canvas>
+                      <p style={{ color: "white" }}>Use W/A/S/D to move. Touch the ball to kick it.</p>
+                    </div>
+                    );
+                    }
+
+                    <!-- export default App; -->

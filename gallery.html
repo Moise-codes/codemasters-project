@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - CodeMasters</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+
+.bg-video {
+  position: fixed;       
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;     
+  z-index: -1;          
+}
+.card{
+  background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);
+  color: white;
+}
+  </style>
+</head>
+
+<body>
+   <video class="bg-video" autoplay muted loop playsinline>
+    <source src="world.mp4" type="video/mp4">
+  </video>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Code<span>Masters</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html" class="active">Courses</a></li>
+        <li><a href="projects.html">Tech Stack</a></li>
+        <li><a href="contact.html">Enroll</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+  
+    <section>
+      <h1>Course Library</h1>
+      <p>Preview our premium course content. Watch the intro to our Full Stack Bootcamp below.</p>
+
+    </section>
+
+    <section>
+      <h2>Popular Tracks</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Python for Data Science</h3>
+          <p>Master Python libraries like Pandas, NumPy, and Matplotlib. 12 Weeks.</p>
+          <a href="#" style="color: var(--primary-color); text-decoration: none;">View Syllabus &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Frontend Mastery</h3>
+          <p>Deep dive into HTML5, CSS3, and Modern JavaScript. Build real websites. 10 Weeks.</p>
+          <a href="#" style="color: var(--primary-color); text-decoration: none;">View Syllabus &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Backend Engineering</h3>
+          <p>Learn server-side logic, databases, and API design with Node.js. 14 Weeks.</p>
+          <a href="#" style="color: var(--primary-color); text-decoration: none;">View Syllabus &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="logo">Code<span>Masters</span></div>
+      <p style="color:gold;font-size:20px;">&copy; 2025 CodeMasters Organization. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=`, initial-scale=1.0">
+  <title>About Us - CodeMasters</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+      background-color: #4B0082;
+    }
+    .card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);   
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card h3,
+.card p {
+  position: relative;
+  z-index: 3;
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Code<span>Masters</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="gallery.html">Courses</a></li>
+        <li><a href="projects.html">Tech Stack</a></li>
+        <li><a href="contact.html">Enroll</a></li>
+
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1>About CodeMasters</h1>
+      <p>Founded in 2020, CodeMasters has a single mission: <strong>to democratize technology education.</strong></p>
+      <p>We started as a small local meetup group and have grown into a global community of over 50,000 learners. We
+        believe that coding is the literacy of the 21st century and should accessible to everyone, regardless of their
+        background. </p>
+    </section>
+    <section>
+      <h2>Our Philosophy</h2>
+      <div class="grid">
+        <div class="card">
+          <video autoplay muted loop playsinline>
+            <source src="next.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <h3>Practical Over Theoretical</h3>
+          <p>We focus on skills you can use immediately in the workplace. </p>
+        </div>
+
+        <div class="card">
+          <video autoplay muted loop playsinline>
+            <source src="next.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <h3>Community First</h3>
+          <p>Learning is hard. Doing it alone is harder. Our community supports you. </p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Meet the Instructors</h2>
+      <div class="grid">
+        <div class="card" style="text-align: center;">
+          <video autoplay muted loop playsinline>
+            <source src="next.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <div style="width: 80px; height: 80px; background: #334155; border-radius: 50%; margin: 0 auto 15px;"></div>
+          <h3>Sarah Jenkins</h3>
+          <p>Senior Frontend Engineer at TechCorp. React Specialist.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <video autoplay muted loop playsinline>
+            <source src="next.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <div style="width: 80px; height: 80px; background: #334155;  border-radius: 50%; margin: 0 auto 15px;"></div>
+          <h3>David Chen</h3>
+          <p>Backend Architect. Python & Cloud Infrastructure Expert.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <div class="logo">Code<span>Masters</span></div>
+      <p style="color:greenyellow;font-size:20px;">&copy; 2025 CodeMasters Organization. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enroll - CodeMasters</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+        
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-weight: bold;
+}
+
+
+.bg-video {
+  position: fixed;       
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;     
+  z-index: -1;           
+}
+  </style>
+</head>
+
+<body>
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="before.mp4" type="video/mp4">
+  </video>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Code<span>Masters</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Courses</a></li>
+        <li><a href="projects.html">Tech Stack</a></li>
+        <li><a href="contact.html" class="active">Enroll</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section style="text-align: center;">
+      <h1 style="color:var(--primary-color);font-weight:400px;">Start Your Journey</h1>
+      <p  style="font-weight:bold; color:white;font-size: 40px;">Ready to become a CodeMaster? Fill out the form below to apply for our next cohort.</p>
+    </section>
+
+    <div class="form-container">
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" required placeholder="Moise Jehova Jireh">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="moise@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="course">Interested Course</label>
+          <select id="course" name="course"
+            style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; color: #fff;display:flex;max-width:400px;">
+            <option value="frontend">Frontend Mastery</option>
+            <option value="backend">Backend Engineering</option>
+            <option value="datascience">Python for Data Science</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="goals">Why do you want to learn to code?</label>
+          <textarea id="goals" name="goals" rows="4" placeholder="Tell us about your goals..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+      </form>
+    </div>
+
+    <section style="margin-top: 4rem; text-align: center;">
+      <h2>Contact Support</h2>
+      <p>Have questions before applying? Email us at <a href="mailto:admissions@codemasters.edu"
+          style="color: var(--primary-color);">admissions@codemasters.edu</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="logo">Code<span>Masters</span></div>
+      <p style="color:yellow; font-size: 20px;">&copy; 2025 CodeMasters Organization. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
